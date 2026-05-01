@@ -1,0 +1,2073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>আলাপন — Alapon Café · Chattogram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Serif+Display:ital@0;1&family=Jost:wght@200;300;400;500&family=Noto+Serif+Bengali:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --espresso:   #1C0F0A;
+      --dark-roast: #2E1A0E;
+      --coffee:     #4A2C1A;
+      --caramel:    #8B5A2B;
+      --gold:       #C9A96E;
+      --warm-white: #FAF6EF;
+      --cream:      #F2E8D5;
+      --blush:      #E8D5C0;
+      --terracotta: #C4654A;
+      --sage:       #7A8C6E;
+      --text-main:  #1C0F0A;
+      --text-light: #6B4F3A;
+      --text-muted: #9C7A5E;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--warm-white);
+      color: var(--text-main);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* CUSTOM CURSOR */
+    .cursor {
+      width: 8px; height: 8px;
+      background: var(--gold);
+      border-radius: 50%;
+      position: fixed;
+      top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.1s ease;
+      mix-blend-mode: difference;
+    }
+    .cursor-ring {
+      width: 36px; height: 36px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      position: fixed;
+      top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9998;
+      transition: all 0.18s ease;
+      opacity: 0.6;
+    }
+    .cursor-ring.hover { transform: scale(2.2); opacity: 0.3; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 24px 60px;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: background 0.4s ease, padding 0.4s ease;
+    }
+    nav.scrolled {
+      background: rgba(28, 15, 10, 0.92);
+      backdrop-filter: blur(20px);
+      padding: 16px 60px;
+    }
+    .nav-logo {
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: 1.6rem;
+      font-weight: 500;
+      color: var(--gold);
+      letter-spacing: 0.02em;
+      text-decoration: none;
+    }
+    .nav-logo span {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.65rem;
+      font-weight: 300;
+      letter-spacing: 0.3em;
+      color: var(--blush);
+      text-transform: uppercase;
+      margin-top: -2px;
+    }
+    .nav-links {
+      display: flex; gap: 40px; list-style: none;
+    }
+    .nav-links a {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 0.78rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--blush);
+      text-decoration: none;
+      position: relative;
+      transition: color 0.3s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-reserve-btn {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 10px 26px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      background: transparent;
+      cursor: none;
+      transition: all 0.3s ease;
+    }
+    .nav-reserve-btn:hover {
+      background: var(--gold);
+      color: var(--espresso);
+    }
+
+    /* ═══════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════ */
+    #hero {
+      min-height: 100vh;
+      background: var(--espresso);
+      position: relative;
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* Atmospheric background layers */
+    .hero-bg-circle {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.18;
+    }
+    .hero-bg-circle:nth-child(1) {
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, #8B5A2B, transparent);
+      top: -200px; right: -200px;
+    }
+    .hero-bg-circle:nth-child(2) {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, #C4654A, transparent);
+      bottom: -150px; left: -100px;
+      opacity: 0.12;
+    }
+    .hero-bg-circle:nth-child(3) {
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, #C9A96E, transparent);
+      top: 40%; left: 35%;
+      opacity: 0.08;
+    }
+
+    /* Grain overlay */
+    .grain {
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    /* Thin horizontal rule art */
+    .hero-line {
+      position: absolute;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(201,169,110,0.3), transparent);
+    }
+    .hero-line-1 { width: 60%; top: 20%; left: 20%; }
+    .hero-line-2 { width: 40%; bottom: 22%; left: 30%; }
+
+    /* Decorative circle outline */
+    .hero-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(201,169,110,0.12);
+    }
+    .hero-ring-1 { width: 500px; height: 500px; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+    .hero-ring-2 { width: 700px; height: 700px; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+    .hero-ring-3 { width: 920px; height: 920px; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      text-align: center;
+      padding: 0 20px;
+    }
+    .hero-eyebrow {
+      font-family: 'Jost', sans-serif;
+      font-weight: 200;
+      font-size: 0.7rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0;
+      animation: fadeUp 1.2s 0.3s ease forwards;
+    }
+    .hero-title-bn {
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: clamp(4.5rem, 12vw, 9rem);
+      font-weight: 400;
+      color: var(--cream);
+      line-height: 1;
+      margin: 14px 0 8px;
+      opacity: 0;
+      animation: fadeUp 1.4s 0.5s ease forwards;
+      letter-spacing: 0.02em;
+    }
+    .hero-title-en {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1rem, 2.5vw, 1.6rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--gold);
+      letter-spacing: 0.35em;
+      opacity: 0;
+      animation: fadeUp 1.4s 0.7s ease forwards;
+    }
+    .hero-divider {
+      width: 60px; height: 1px;
+      background: var(--gold);
+      margin: 30px auto;
+      opacity: 0;
+      animation: fadeUp 1s 0.9s ease forwards;
+    }
+    .hero-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      font-weight: 300;
+      color: rgba(242,232,213,0.75);
+      max-width: 460px;
+      margin: 0 auto 40px;
+      line-height: 1.75;
+      opacity: 0;
+      animation: fadeUp 1.2s 1.1s ease forwards;
+    }
+    .hero-actions {
+      display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 1.2s 1.3s ease forwards;
+    }
+    .btn-primary {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 14px 38px;
+      background: var(--gold);
+      color: var(--espresso);
+      border: none;
+      cursor: none;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-primary:hover {
+      background: var(--cream);
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 14px 38px;
+      background: transparent;
+      color: var(--cream);
+      border: 1px solid rgba(242,232,213,0.4);
+      cursor: none;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    /* Location tag */
+    .hero-location {
+      position: absolute;
+      bottom: 38px; left: 60px;
+      font-family: 'Jost', sans-serif;
+      font-weight: 200;
+      font-size: 0.68rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(201,169,110,0.5);
+      z-index: 2;
+    }
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 38px; right: 60px;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      z-index: 2;
+    }
+    .hero-scroll-hint span {
+      font-family: 'Jost', sans-serif;
+      font-weight: 200;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(201,169,110,0.5);
+    }
+    .scroll-line {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, rgba(201,169,110,0.5), transparent);
+      animation: scrollPulse 2s infinite;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.5; transform: scaleY(1); }
+      50%       { opacity: 1; transform: scaleY(1.1); }
+    }
+
+    /* ═══════════════════════════════════════
+       REVEAL ON SCROLL
+    ═══════════════════════════════════════ */
+    .js-ready .reveal {
+      opacity: 0; transform: translateY(40px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .js-ready .reveal.visible { opacity: 1; transform: translateY(0); }
+    .js-ready .reveal-left {
+      opacity: 0; transform: translateX(-40px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .js-ready .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .js-ready .reveal-right {
+      opacity: 0; transform: translateX(40px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .js-ready .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* ═══════════════════════════════════════
+       SECTION COMMON
+    ═══════════════════════════════════════ */
+    section { padding: 70px 60px; }
+
+    .section-label {
+      font-family: 'Jost', sans-serif;
+      font-weight: 200;
+      font-size: 0.65rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+      display: flex; align-items: center; gap: 16px;
+    }
+    .section-label::before {
+      content: '';
+      width: 30px; height: 1px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 400;
+      line-height: 1.12;
+      color: var(--espresso);
+    }
+    .section-title em {
+      font-style: italic;
+      color: var(--caramel);
+    }
+    .section-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: var(--text-light);
+      line-height: 1.8;
+      margin-top: 18px;
+      max-width: 520px;
+    }
+
+    /* ═══════════════════════════════════════
+       PHILOSOPHY
+    ═══════════════════════════════════════ */
+    #philosophy {
+      background: var(--espresso);
+      padding: 80px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    #philosophy .section-title { color: var(--cream); }
+    #philosophy .section-label  { color: var(--gold); }
+    #philosophy .section-subtitle { color: rgba(242,232,213,0.65); }
+
+    .philosophy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      margin-top: 70px;
+    }
+    .philosophy-text p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.08rem;
+      font-weight: 300;
+      color: rgba(242,232,213,0.7);
+      line-height: 1.9;
+      margin-bottom: 22px;
+    }
+    .philosophy-text p strong {
+      color: var(--gold);
+      font-weight: 500;
+    }
+    .philosophy-pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+    .pillar {
+      padding: 32px 26px;
+      border: 1px solid rgba(201,169,110,0.15);
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+    .pillar:hover {
+      border-color: rgba(201,169,110,0.4);
+      transform: translateY(-4px);
+    }
+    .pillar::before {
+      content: '';
+      position: absolute; top: 0; left: 0;
+      width: 3px; height: 100%;
+      background: var(--gold);
+      transform: scaleY(0); transform-origin: top;
+      transition: transform 0.3s ease;
+    }
+    .pillar:hover::before { transform: scaleY(1); }
+    .pillar-icon {
+      font-size: 1.6rem; margin-bottom: 16px;
+    }
+    .pillar-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.1rem;
+      color: var(--cream);
+      margin-bottom: 8px;
+    }
+    .pillar-desc {
+      font-family: 'Jost', sans-serif;
+      font-weight: 200;
+      font-size: 0.8rem;
+      color: rgba(242,232,213,0.5);
+      line-height: 1.7;
+    }
+
+    .philosophy-bg-text {
+      position: absolute;
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: 20vw;
+      font-weight: 300;
+      color: rgba(201,169,110,0.03);
+      top: 50%; right: -60px;
+      transform: translateY(-50%);
+      pointer-events: none;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    /* ═══════════════════════════════════════
+       AMBIANCE
+    ═══════════════════════════════════════ */
+    #ambiance {
+      background: var(--cream);
+      padding: 70px 60px;
+    }
+    .ambiance-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 60px;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+    .ambiance-gallery {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr;
+      grid-template-rows: 280px 220px;
+      gap: 14px;
+    }
+    .amb-card {
+      position: relative;
+      overflow: hidden;
+      cursor: none;
+    }
+    .amb-card:first-child {
+      grid-row: 1 / 3;
+    }
+    .amb-card-inner {
+      width: 100%; height: 100%;
+      transition: transform 0.5s ease;
+    }
+    .amb-card:hover .amb-card-inner { transform: scale(1.04); }
+
+    /* CSS art café scenes */
+    .amb-scene-1 {
+      background: linear-gradient(145deg, #2E1A0E 0%, #4A2C1A 40%, #6B3D2A 70%, #8B5A2B 100%);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .amb-scene-1::before {
+      content: '☕';
+      font-size: 8rem;
+      opacity: 0.07;
+      position: absolute;
+      bottom: -20px; right: -20px;
+    }
+    .amb-scene-1::after {
+      content: '';
+      position: absolute;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,169,110,0.15), transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .amb-scene-2 {
+      background: linear-gradient(135deg, #1C0F0A 0%, #3D2414 60%, #6B3D1A 100%);
+      display: flex; align-items: flex-end; justify-content: flex-start;
+      padding: 20px; position: relative; overflow: hidden;
+    }
+    .amb-scene-2::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        45deg, transparent, transparent 20px,
+        rgba(201,169,110,0.02) 20px, rgba(201,169,110,0.02) 21px
+      );
+    }
+    .amb-scene-3 {
+      background: linear-gradient(160deg, #F2E8D5 0%, #E8D5C0 50%, #D4B896 100%);
+      position: relative; overflow: hidden;
+    }
+    .amb-scene-3::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 60%;
+      background: linear-gradient(to top, rgba(74,44,26,0.25), transparent);
+    }
+    .amb-scene-4 {
+      background: linear-gradient(120deg, #2E1A0E 0%, #5C3520 50%, #8B5A2B 100%);
+      position: relative; overflow: hidden;
+    }
+    .amb-scene-5 {
+      background: linear-gradient(150deg, #1C0F0A 0%, #2E1A0E 50%, #4A2C1A 100%);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+
+    /* Floating coffee art */
+    .coffee-steam {
+      position: absolute;
+      display: flex; gap: 6px;
+    }
+    .steam-line {
+      width: 2px;
+      background: rgba(201,169,110,0.3);
+      border-radius: 2px;
+      animation: steam 2.5s ease-in-out infinite;
+    }
+    .steam-line:nth-child(1) { height: 30px; animation-delay: 0s; }
+    .steam-line:nth-child(2) { height: 45px; animation-delay: 0.3s; }
+    .steam-line:nth-child(3) { height: 25px; animation-delay: 0.6s; }
+    @keyframes steam {
+      0%, 100% { opacity: 0.2; transform: translateY(0) scaleX(1); }
+      50%       { opacity: 0.6; transform: translateY(-15px) scaleX(1.3); }
+    }
+
+    .amb-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.85rem;
+      font-weight: 300;
+      letter-spacing: 0.15em;
+      color: rgba(242,232,213,0.6);
+      position: absolute;
+      bottom: 16px; left: 20px;
+      z-index: 2;
+    }
+
+    /* ═══════════════════════════════════════
+       MENU
+    ═══════════════════════════════════════ */
+    #menu {
+      background: var(--warm-white);
+      padding: 100px 60px;
+    }
+    .menu-header {
+      display: flex; justify-content: space-between;
+      align-items: flex-end; margin-bottom: 60px; flex-wrap: wrap; gap: 20px;
+    }
+    .menu-tabs {
+      display: flex; gap: 6px; flex-wrap: wrap;
+    }
+    .tab-btn {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 9px 22px;
+      background: transparent;
+      border: 1px solid rgba(74,44,26,0.25);
+      color: var(--text-light);
+      cursor: none;
+      transition: all 0.3s;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--espresso);
+      border-color: var(--espresso);
+      color: var(--gold);
+    }
+    .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .menu-section { display: none; }
+    .menu-section.active { display: grid; }
+
+    .menu-card {
+      background: var(--cream);
+      padding: 32px 28px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: none;
+    }
+    .menu-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(to right, var(--gold), var(--terracotta));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .menu-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(28,15,10,0.12); }
+    .menu-card:hover::before { transform: scaleX(1); }
+
+    .menu-card-emoji { font-size: 1.8rem; margin-bottom: 16px; display: block; }
+    .menu-item-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.2rem;
+      color: var(--espresso);
+      margin-bottom: 8px;
+    }
+    .menu-item-desc {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+    .menu-item-footer {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .menu-item-price {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.15rem;
+      color: var(--caramel);
+    }
+    .menu-item-price span {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 200;
+      color: var(--text-muted);
+      display: block;
+      letter-spacing: 0.1em;
+    }
+    .add-btn {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--caramel);
+      background: transparent;
+      color: var(--caramel);
+      font-size: 1.2rem;
+      display: flex; align-items: center; justify-content: center;
+      cursor: none;
+      transition: all 0.3s;
+    }
+    .add-btn:hover { background: var(--caramel); color: var(--cream); }
+
+    /* ═══════════════════════════════════════
+       ORDER SECTION
+    ═══════════════════════════════════════ */
+    #order {
+      background: var(--dark-roast);
+      padding: 70px 60px;
+      position: relative; overflow: hidden;
+    }
+    #order .section-title { color: var(--cream); }
+    #order .section-label  { color: var(--gold); }
+    #order .section-subtitle { color: rgba(242,232,213,0.6); }
+    .order-bg-text {
+      position: absolute;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18vw;
+      font-style: italic;
+      color: rgba(201,169,110,0.025);
+      bottom: -30px; right: -20px;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .order-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+      margin-top: 60px;
+    }
+    .order-type-toggle {
+      display: flex; gap: 0; margin-bottom: 36px;
+      border: 1px solid rgba(201,169,110,0.2);
+      width: fit-content;
+    }
+    .order-type-btn {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 12px 28px;
+      background: transparent;
+      border: none;
+      color: rgba(242,232,213,0.4);
+      cursor: none;
+      transition: all 0.3s;
+    }
+    .order-type-btn.active {
+      background: var(--gold);
+      color: var(--espresso);
+    }
+
+    .cart-panel {
+      background: rgba(201,169,110,0.06);
+      border: 1px solid rgba(201,169,110,0.12);
+      padding: 36px;
+    }
+    .cart-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.3rem;
+      color: var(--cream);
+      margin-bottom: 24px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .cart-badge {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 300;
+      background: var(--gold);
+      color: var(--espresso);
+      padding: 3px 10px;
+      border-radius: 20px;
+      letter-spacing: 0.1em;
+    }
+    .cart-items { min-height: 160px; }
+    .cart-empty {
+      text-align: center;
+      padding: 40px 20px;
+      color: rgba(242,232,213,0.3);
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1rem;
+    }
+    .cart-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(201,169,110,0.08);
+    }
+    .cart-item-info {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 0.82rem;
+      color: rgba(242,232,213,0.7);
+    }
+    .cart-item-price {
+      font-family: 'DM Serif Display', serif;
+      font-size: 0.95rem;
+      color: var(--gold);
+    }
+    .cart-remove {
+      background: none; border: none;
+      color: rgba(196,101,74,0.5); cursor: none;
+      font-size: 0.85rem; padding: 0 6px;
+      transition: color 0.2s;
+    }
+    .cart-remove:hover { color: var(--terracotta); }
+    .cart-total {
+      display: flex; justify-content: space-between;
+      padding: 20px 0 24px;
+      border-top: 1px solid rgba(201,169,110,0.2);
+      margin-top: 8px;
+    }
+    .cart-total-label {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(242,232,213,0.5);
+      align-self: center;
+    }
+    .cart-total-amount {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem;
+      color: var(--gold);
+    }
+    .checkout-btn {
+      width: 100%;
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      padding: 16px;
+      background: var(--gold);
+      color: var(--espresso);
+      border: none;
+      cursor: none;
+      transition: all 0.3s;
+    }
+    .checkout-btn:hover {
+      background: var(--cream);
+    }
+    .checkout-btn:disabled {
+      opacity: 0.4; cursor: not-allowed;
+    }
+
+    /* address form */
+    .delivery-form { margin-top: 24px; }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-label {
+      font-family: 'Jost', sans-serif;
+      font-weight: 200;
+      font-size: 0.62rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(201,169,110,0.5);
+    }
+    .form-input, .form-select, .form-textarea {
+      background: rgba(201,169,110,0.05);
+      border: 1px solid rgba(201,169,110,0.15);
+      padding: 12px 14px;
+      color: var(--cream);
+      font-family: 'Jost', sans-serif;
+      font-weight: 200;
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--gold);
+    }
+    .form-select option { background: var(--dark-roast); }
+    .form-textarea { resize: vertical; min-height: 80px; }
+
+    /* ═══════════════════════════════════════
+       RESERVATION
+    ═══════════════════════════════════════ */
+    #reservation {
+      background: var(--warm-white);
+      padding: 100px 60px;
+    }
+    .reservation-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 60px;
+      align-items: start;
+      margin-top: 40px;
+    }
+    .seating-options { margin-top: 28px; }
+    .seating-label {
+      font-family: 'Jost', sans-serif;
+      font-weight: 200;
+      font-size: 0.62rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .seating-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .seat-card {
+      padding: 22px 18px;
+      border: 1px solid rgba(74,44,26,0.15);
+      cursor: none;
+      transition: all 0.3s;
+      position: relative;
+    }
+    .seat-card:hover, .seat-card.selected {
+      border-color: var(--caramel);
+      background: rgba(201,169,110,0.05);
+    }
+    .seat-card.selected::after {
+      content: '✓';
+      position: absolute; top: 10px; right: 12px;
+      color: var(--caramel);
+      font-size: 0.7rem;
+    }
+    .seat-icon { font-size: 1.4rem; margin-bottom: 10px; display: block; }
+    .seat-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 0.95rem;
+      color: var(--espresso);
+      margin-bottom: 4px;
+    }
+    .seat-desc {
+      font-family: 'Jost', sans-serif;
+      font-weight: 200;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .reservation-form-card {
+      background: var(--espresso);
+      padding: 48px 42px;
+      position: relative;
+      overflow: hidden;
+    }
+    .reservation-form-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(to right, var(--gold), var(--terracotta), var(--gold));
+    }
+    .res-form-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.6rem;
+      color: var(--cream);
+      margin-bottom: 8px;
+    }
+    .res-form-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: rgba(242,232,213,0.5);
+      margin-bottom: 32px;
+    }
+    .res-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .res-submit-btn {
+      width: 100%;
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      padding: 16px;
+      background: var(--gold);
+      color: var(--espresso);
+      border: none;
+      cursor: none;
+      margin-top: 20px;
+      transition: all 0.3s;
+    }
+    .res-submit-btn:hover { background: var(--cream); }
+
+    /* ═══════════════════════════════════════
+       CHATTOGRAM SECTION
+    ═══════════════════════════════════════ */
+    #city {
+      background: var(--espresso);
+      padding: 70px 60px;
+      position: relative; overflow: hidden;
+    }
+    .city-inner {
+      max-width: 750px; margin: 0 auto; text-align: center;
+    }
+    #city .section-label { justify-content: center; }
+    #city .section-label::before { display: none; }
+    #city .section-title { color: var(--cream); text-align: center; }
+    .city-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      font-weight: 300;
+      font-style: italic;
+      color: rgba(242,232,213,0.65);
+      line-height: 1.85;
+      margin: 36px 0;
+    }
+    .city-quote strong { color: var(--gold); font-style: normal; font-weight: 400; }
+    .city-divider {
+      width: 1px; height: 80px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      margin: 0 auto 36px;
+    }
+    .city-address {
+      font-family: 'Jost', sans-serif;
+      font-weight: 200;
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(201,169,110,0.5);
+    }
+    .city-address span { display: block; margin-bottom: 4px; }
+
+    .city-bg-text {
+      position: absolute;
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: 22vw;
+      font-weight: 300;
+      color: rgba(201,169,110,0.025);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    /* ═══════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════ */
+    footer {
+      background: #110806;
+      padding: 60px 60px 36px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 60px;
+      padding-bottom: 50px;
+      border-bottom: 1px solid rgba(201,169,110,0.08);
+      margin-bottom: 36px;
+    }
+    .footer-brand-name {
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: 2rem;
+      font-weight: 400;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .footer-brand-en {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.85rem;
+      font-style: italic;
+      color: rgba(201,169,110,0.4);
+      letter-spacing: 0.2em;
+      margin-bottom: 18px;
+    }
+    .footer-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: rgba(242,232,213,0.35);
+      line-height: 1.7;
+    }
+    .footer-col-title {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 0.62rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a {
+      font-family: 'Jost', sans-serif;
+      font-weight: 200;
+      font-size: 0.82rem;
+      color: rgba(242,232,213,0.35);
+      text-decoration: none;
+      transition: color 0.3s;
+      letter-spacing: 0.05em;
+    }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-hours {
+      font-family: 'Jost', sans-serif;
+      font-weight: 200;
+      font-size: 0.8rem;
+      color: rgba(242,232,213,0.35);
+      line-height: 1.9;
+    }
+    .footer-hours strong {
+      color: rgba(201,169,110,0.6);
+      font-weight: 300;
+    }
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 14px;
+    }
+    .footer-copy {
+      font-family: 'Jost', sans-serif;
+      font-weight: 200;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      color: rgba(242,232,213,0.2);
+    }
+    .footer-socials { display: flex; gap: 20px; }
+    .footer-socials a {
+      font-family: 'Jost', sans-serif;
+      font-weight: 200;
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(201,169,110,0.35);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-socials a:hover { color: var(--gold); }
+
+    /* ═══════════════════════════════════════
+       SUCCESS MODAL
+    ═══════════════════════════════════════ */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(28,15,10,0.85);
+      backdrop-filter: blur(12px);
+      z-index: 5000;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.4s;
+    }
+    .modal-overlay.show { opacity: 1; pointer-events: all; }
+    .modal-card {
+      background: var(--espresso);
+      border: 1px solid rgba(201,169,110,0.2);
+      padding: 56px 48px;
+      max-width: 460px;
+      width: 90%;
+      text-align: center;
+      transform: scale(0.92);
+      transition: transform 0.4s;
+      position: relative;
+    }
+    .modal-overlay.show .modal-card { transform: scale(1); }
+    .modal-icon { font-size: 3rem; margin-bottom: 20px; display: block; }
+    .modal-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.8rem;
+      color: var(--cream);
+      margin-bottom: 12px;
+    }
+    .modal-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-weight: 300;
+      color: rgba(242,232,213,0.55);
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+    .modal-close-btn {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 12px 32px;
+      background: var(--gold);
+      color: var(--espresso);
+      border: none;
+      cursor: none;
+      transition: background 0.3s;
+    }
+    .modal-close-btn:hover { background: var(--cream); }
+
+    /* ═══════════════════════════════════════
+       TOAST
+    ═══════════════════════════════════════ */
+    .toast {
+      position: fixed;
+      bottom: 30px; right: 30px;
+      background: var(--espresso);
+      border: 1px solid var(--gold);
+      padding: 14px 22px;
+      z-index: 4000;
+      display: flex; align-items: center; gap: 12px;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.4s ease;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast-text {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 0.8rem;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      nav { padding: 20px 28px; }
+      nav.scrolled { padding: 14px 28px; }
+      .nav-links, .nav-reserve-btn { display: none; }
+      section { padding: 70px 28px; }
+      .philosophy-grid, .order-layout, .reservation-layout { grid-template-columns: 1fr; gap: 36px; }
+      .menu-grid { grid-template-columns: 1fr 1fr; }
+      .ambiance-gallery { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .amb-card:first-child { grid-row: auto; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+      .hero-location, .hero-scroll-hint { display: none; }
+      .res-form-grid { grid-template-columns: 1fr; }
+      .seating-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 580px) {
+      .hero-title-bn { font-size: 4.5rem; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .ambiance-gallery { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CUSTOM CURSOR -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo">
+      আলাপন
+      <span>Alapon · Chattogram</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#philosophy">Our Story</a></li>
+      <li><a href="#ambiance">Ambiance</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#order">Order</a></li>
+      <li><a href="#reservation">Reserve</a></li>
+    </ul>
+    <button class="nav-reserve-btn" onclick="document.getElementById('reservation').scrollIntoView({behavior:'smooth'})">
+      Reserve a Table
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg-circle"></div>
+    <div class="hero-bg-circle"></div>
+    <div class="hero-bg-circle"></div>
+    <div class="grain"></div>
+    <div class="hero-line hero-line-1"></div>
+    <div class="hero-line hero-line-2"></div>
+    <div class="hero-ring hero-ring-1"></div>
+    <div class="hero-ring hero-ring-2"></div>
+    <div class="hero-ring hero-ring-3"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">A place for meaningful moments</p>
+      <h1 class="hero-title-bn">আলাপন</h1>
+      <p class="hero-title-en">Alapon</p>
+      <div class="hero-divider"></div>
+      <p class="hero-tagline">Where quiet conversations find their warmth, and every cup carries the soul of Chattogram.</p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn-primary">Explore the Menu</a>
+        <a href="#reservation" class="btn-outline">Book a Table</a>
+      </div>
+    </div>
+    <div class="hero-location">Chattogram, Bangladesh</div>
+    <div class="hero-scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- PHILOSOPHY -->
+  <section id="philosophy">
+    <div class="philosophy-bg-text">আলাপন</div>
+    <div class="section-label reveal">Our Philosophy</div>
+    <h2 class="section-title reveal">A café built for<br><em>quiet souls</em></h2>
+    <div class="philosophy-grid">
+      <div class="philosophy-text reveal-left">
+        <p>
+          In the heart of Chattogram's urban pulse, <strong>আলাপন</strong> was born from a simple belief — that the most meaningful things in life happen over a warm cup, in a quiet corner, with the right person beside you.
+        </p>
+        <p>
+          The name itself tells the story. <strong>আলাপন</strong> — conversation, introduction, connection. A Bengali word that holds both the act of meeting someone and the gentle unfolding of a story between two people.
+        </p>
+        <p>
+          We designed every corner of this space for those who find beauty in stillness: <strong>the couple who speaks in silences, the writer who thinks in margins, the introvert who finally feels at home.</strong>
+        </p>
+      </div>
+      <div class="philosophy-pillars reveal-right">
+        <div class="pillar">
+          <div class="pillar-icon">☕</div>
+          <div class="pillar-title">Crafted with Intention</div>
+          <p class="pillar-desc">Every brew, every blend — selected with obsessive care, sourced for soul not just flavour.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🕊</div>
+          <div class="pillar-title">Space for Solitude</div>
+          <p class="pillar-desc">Designed for introverts, couples, and quiet thinkers who need room to breathe.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🌿</div>
+          <div class="pillar-title">Rooted in Dhaka</div>
+          <p class="pillar-desc">Bengali warmth and local spirit woven into every menu, every detail, every corner.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">✦</div>
+          <div class="pillar-title">Artistic Living</div>
+          <p class="pillar-desc">Where the line between a café and an art space dissolves into something genuinely beautiful.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AMBIANCE -->
+  <section id="ambiance">
+    <div class="ambiance-header">
+      <div>
+        <div class="section-label reveal">The Space</div>
+        <h2 class="section-title reveal">Where the <em>atmosphere</em><br>is the experience</h2>
+      </div>
+      <p class="section-subtitle reveal">Private corners, soft light, and the kind of silence that actually speaks.</p>
+    </div>
+    <div class="ambiance-gallery reveal">
+      <div class="amb-card">
+        <div class="amb-card-inner amb-scene-1">
+          <div class="coffee-steam" style="position:absolute;top:30%;left:44%;">
+            <div class="steam-line" style="height:35px;"></div>
+            <div class="steam-line" style="height:50px;"></div>
+            <div class="steam-line" style="height:28px;"></div>
+          </div>
+          <!-- Cup art -->
+          <svg style="position:absolute;bottom:20%;left:50%;transform:translateX(-50%);opacity:0.25;" width="80" height="90" viewBox="0 0 80 90">
+            <ellipse cx="40" cy="72" rx="30" ry="8" fill="#C9A96E" opacity="0.4"/>
+            <path d="M15 30 Q15 68 40 68 Q65 68 65 30 Z" fill="none" stroke="#C9A96E" stroke-width="1.5" opacity="0.6"/>
+            <ellipse cx="40" cy="30" rx="25" ry="7" fill="none" stroke="#C9A96E" stroke-width="1.5" opacity="0.4"/>
+            <path d="M65 38 Q78 38 78 48 Q78 58 65 58" fill="none" stroke="#C9A96E" stroke-width="1.5" opacity="0.5"/>
+          </svg>
+          <span class="amb-label">The Signature Corner</span>
+        </div>
+      </div>
+      <div class="amb-card">
+        <div class="amb-card-inner amb-scene-2">
+          <svg style="position:absolute;top:20px;right:20px;opacity:0.15;" width="60" height="60" viewBox="0 0 60 60">
+            <circle cx="30" cy="30" r="28" fill="none" stroke="#C9A96E" stroke-width="1"/>
+            <circle cx="30" cy="30" r="18" fill="none" stroke="#C9A96E" stroke-width="0.5"/>
+            <line x1="30" y1="2" x2="30" y2="58" stroke="#C9A96E" stroke-width="0.5"/>
+            <line x1="2" y1="30" x2="58" y2="30" stroke="#C9A96E" stroke-width="0.5"/>
+          </svg>
+          <span class="amb-label">Private Seating</span>
+        </div>
+      </div>
+      <div class="amb-card">
+        <div class="amb-card-inner amb-scene-3">
+          <!-- Window light effect -->
+          <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.3;" viewBox="0 0 200 200" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="wg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#C9A96E" stop-opacity="0.4"/>
+                <stop offset="100%" stop-color="transparent"/>
+              </linearGradient>
+            </defs>
+            <rect width="200" height="200" fill="url(#wg)"/>
+            <line x1="100" y1="0" x2="100" y2="200" stroke="#C9A96E" stroke-width="0.5" opacity="0.3"/>
+            <line x1="0" y1="100" x2="200" y2="100" stroke="#C9A96E" stroke-width="0.5" opacity="0.3"/>
+          </svg>
+          <span class="amb-label" style="color:rgba(74,44,26,0.6);">Daylight Nook</span>
+        </div>
+      </div>
+      <div class="amb-card">
+        <div class="amb-card-inner amb-scene-4">
+          <div style="position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent,transparent 24px,rgba(201,169,110,0.04) 24px,rgba(201,169,110,0.04) 25px);"></div>
+          <span class="amb-label">The Reading Shelf</span>
+        </div>
+      </div>
+      <div class="amb-card">
+        <div class="amb-card-inner amb-scene-5">
+          <svg style="opacity:0.2;" width="70" height="70" viewBox="0 0 70 70">
+            <path d="M35 5 L38 28 L62 28 L43 42 L50 65 L35 52 L20 65 L27 42 L8 28 L32 28 Z" fill="none" stroke="#C9A96E" stroke-width="1.5"/>
+          </svg>
+          <span class="amb-label">Evening Light</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu">
+    <div class="menu-header">
+      <div>
+        <div class="section-label reveal">What We Serve</div>
+        <h2 class="section-title reveal">The <em>Menu</em></h2>
+      </div>
+      <div class="menu-tabs reveal">
+        <button class="tab-btn active" onclick="switchTab('coffee', this)">Coffee</button>
+        <button class="tab-btn" onclick="switchTab('tea', this)">Artisan Tea</button>
+        <button class="tab-btn" onclick="switchTab('desserts', this)">Desserts</button>
+        <button class="tab-btn" onclick="switchTab('snacks', this)">Gourmet Snacks</button>
+      </div>
+    </div>
+
+    <!-- COFFEE -->
+    <div class="menu-section active" id="tab-coffee">
+      <div class="menu-grid">
+        <div class="menu-card">
+          <span class="menu-card-emoji">☕</span>
+          <div class="menu-item-name">Signature Espresso</div>
+          <p class="menu-item-desc">Double-shot with a honey-gold crema. Sourced from single-origin Sylhet highlands.</p>
+          <div class="menu-item-footer">
+            <div class="menu-item-price">৳ 180<span>Per cup</span></div>
+            <button class="add-btn" onclick="addToCart('Signature Espresso', 180)">+</button>
+          </div>
+        </div>
+        <div class="menu-card">
+          <span class="menu-card-emoji">🌊</span>
+          <div class="menu-item-name">Cold Brew Reserve</div>
+          <p class="menu-item-desc">18-hour slow steeped, served over artisan ice with a hint of cardamom.</p>
+          <div class="menu-item-footer">
+            <div class="menu-item-price">৳ 250<span>Per glass</span></div>
+            <button class="add-btn" onclick="addToCart('Cold Brew Reserve', 250)">+</button>
+          </div>
+        </div>
+        <div class="menu-card">
+          <span class="menu-card-emoji">✦</span>
+          <div class="menu-item-name">Pour-Over Ritual</div>
+          <p class="menu-item-desc">Hand-poured with precision. Ethiopian or Colombian, your choice. A meditative cup.</p>
+          <div class="menu-item-footer">
+            <div class="menu-item-price">৳ 320<span>Per pour</span></div>
+            <button class="add-btn" onclick="addToCart('Pour-Over Ritual', 320)">+</button>
+          </div>
+        </div>
+        <div class="menu-card">
+          <span class="menu-card-emoji">🍶</span>
+          <div class="menu-item-name">Alapon Flat White</div>
+          <p class="menu-item-desc">Silky micro-foam on a double ristretto. Our most beloved daily companion.</p>
+          <div class="menu-item-footer">
+            <div class="menu-item-price">৳ 220<span>Per cup</span></div>
+            <button class="add-btn" onclick="addToCart('Alapon Flat White', 220)">+</button>
+          </div>
+        </div>
+        <div class="menu-card">
+          <span class="menu-card-emoji">🌸</span>
+          <div class="menu-item-name">Rose Cardamom Latte</div>
+          <p class="menu-item-desc">A Bengali-inspired fusion — warm rose water, green cardamom, oat milk.</p>
+          <div class="menu-item-footer">
+            <div class="menu-item-price">৳ 280<span>Per cup</span></div>
+            <button class="add-btn" onclick="addToCart('Rose Cardamom Latte', 280)">+</button>
+          </div>
+        </div>
+        <div class="menu-card">
+          <span class="menu-card-emoji">🌙</span>
+          <div class="menu-item-name">Midnight Cortado</div>
+          <p class="menu-item-desc">Equal parts espresso and warm milk. Dark, intimate, unforgettable.</p>
+          <div class="menu-item-footer">
+            <div class="menu-item-price">৳ 200<span>Per cup</span></div>
+            <button class="add-btn" onclick="addToCart('Midnight Cortado', 200)">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEA -->
+    <div class="menu-section menu-grid" id="tab-tea">
+      <div class="menu-card">
+        <span class="menu-card-emoji">🍃</span>
+        <div class="menu-item-name">Darjeeling First Flush</div>
+        <p class="menu-item-desc">Light, floral, and unmistakably alive. Served in a hand-warmed ceramic pot.</p>
+        <div class="menu-item-footer">
+          <div class="menu-item-price">৳ 200<span>Per pot</span></div>
+          <button class="add-btn" onclick="addToCart('Darjeeling First Flush', 200)">+</button>
+        </div>
+      </div>
+      <div class="menu-card">
+        <span class="menu-card-emoji">🌺</span>
+        <div class="menu-item-name">Hibiscus & Ginger</div>
+        <p class="menu-item-desc">Tart hibiscus with fresh ginger and a drizzle of raw honey. Warm or iced.</p>
+        <div class="menu-item-footer">
+          <div class="menu-item-price">৳ 180<span>Per cup</span></div>
+          <button class="add-btn" onclick="addToCart('Hibiscus & Ginger', 180)">+</button>
+        </div>
+      </div>
+      <div class="menu-card">
+        <span class="menu-card-emoji">🏔</span>
+        <div class="menu-item-name">Kashmiri Pink Chai</div>
+        <p class="menu-item-desc">Creamy, rose-hued, aromatic. A classic of the subcontinent, done with love.</p>
+        <div class="menu-item-footer">
+          <div class="menu-item-price">৳ 230<span>Per cup</span></div>
+          <button class="add-btn" onclick="addToCart('Kashmiri Pink Chai', 230)">+</button>
+        </div>
+      </div>
+      <div class="menu-card">
+        <span class="menu-card-emoji">🍵</span>
+        <div class="menu-item-name">Matcha Ceremony</div>
+        <p class="menu-item-desc">Ceremonial grade whisked to a fine foam. Pure, grounding, still.</p>
+        <div class="menu-item-footer">
+          <div class="menu-item-price">৳ 260<span>Per bowl</span></div>
+          <button class="add-btn" onclick="addToCart('Matcha Ceremony', 260)">+</button>
+        </div>
+      </div>
+      <div class="menu-card">
+        <span class="menu-card-emoji">🌙</span>
+        <div class="menu-item-name">Chamomile & Saffron</div>
+        <p class="menu-item-desc">Gentle chamomile blooms with golden saffron threads. Evening serenity in a cup.</p>
+        <div class="menu-item-footer">
+          <div class="menu-item-price">৳ 240<span>Per pot</span></div>
+          <button class="add-btn" onclick="addToCart('Chamomile & Saffron', 240)">+</button>
+        </div>
+      </div>
+      <div class="menu-card">
+        <span class="menu-card-emoji">🌿</span>
+        <div class="menu-item-name">Tulsi & Lemongrass</div>
+        <p class="menu-item-desc">Bengali tulsi with fragrant lemongrass. Rooted in tradition, elevated in form.</p>
+        <div class="menu-item-footer">
+          <div class="menu-item-price">৳ 160<span>Per cup</span></div>
+          <button class="add-btn" onclick="addToCart('Tulsi & Lemongrass', 160)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- DESSERTS -->
+    <div class="menu-section menu-grid" id="tab-desserts">
+      <div class="menu-card">
+        <span class="menu-card-emoji">🍮</span>
+        <div class="menu-item-name">Mishti Doi Panna Cotta</div>
+        <p class="menu-item-desc">Italian technique meets Bengali soul — sweet yogurt set to a silken panna cotta.</p>
+        <div class="menu-item-footer">
+          <div class="menu-item-price">৳ 280<span>Per glass</span></div>
+          <button class="add-btn" onclick="addToCart('Mishti Doi Panna Cotta', 280)">+</button>
+        </div>
+      </div>
+      <div class="menu-card">
+        <span class="menu-card-emoji">🍰</span>
+        <div class="menu-item-name">Dark Chocolate Basque</div>
+        <p class="menu-item-desc">Burnt Basque cheesecake with 72% dark chocolate. Dense, complex, unforgettable.</p>
+        <div class="menu-item-footer">
+          <div class="menu-item-price">৳ 350<span>Per slice</span></div>
+          <button class="add-btn" onclick="addToCart('Dark Chocolate Basque', 350)">+</button>
+        </div>
+      </div>
+      <div class="menu-card">
+        <span class="menu-card-emoji">🌸</span>
+        <div class="menu-item-name">Rasgolla Tiramisu</div>
+        <p class="menu-item-desc">A daring fusion of the Italian classic and the beloved Bengali rasgolla. Bold and beautiful.</p>
+        <div class="menu-item-footer">
+          <div class="menu-item-price">৳ 320<span>Per cup</span></div>
+          <button class="add-btn" onclick="addToCart('Rasgolla Tiramisu', 320)">+</button>
+        </div>
+      </div>
+      <div class="menu-card">
+        <span class="menu-card-emoji">🍯</span>
+        <div class="menu-item-name">Cardamom Crème Brûlée</div>
+        <p class="menu-item-desc">Classic silky custard infused with fragrant cardamom, caramelized at the table.</p>
+        <div class="menu-item-footer">
+          <div class="menu-item-price">৳ 300<span>Per ramekin</span></div>
+          <button class="add-btn" onclick="addToCart('Cardamom Crème Brûlée', 300)">+</button>
+        </div>
+      </div>
+      <div class="menu-card">
+        <span class="menu-card-emoji">🍫</span>
+        <div class="menu-item-name">Molten Lava Cake</div>
+        <p class="menu-item-desc">Warm, barely-set chocolate center. Served with salted caramel gelato on the side.</p>
+        <div class="menu-item-footer">
+          <div class="menu-item-price">৳ 380<span>Per plate</span></div>
+          <button class="add-btn" onclick="addToCart('Molten Lava Cake', 380)">+</button>
+        </div>
+      </div>
+      <div class="menu-card">
+        <span class="menu-card-emoji">🌾</span>
+        <div class="menu-item-name">Nalen Gur Pudding</div>
+        <p class="menu-item-desc">Steamed rice pudding with date palm jaggery. Winter nostalgia reimagined.</p>
+        <div class="menu-item-footer">
+          <div class="menu-item-price">৳ 240<span>Per bowl</span></div>
+          <button class="add-btn" onclick="addToCart('Nalen Gur Pudding', 240)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SNACKS -->
+    <div class="menu-section menu-grid" id="tab-snacks">
+      <div class="menu-card">
+        <span class="menu-card-emoji">🫓</span>
+        <div class="menu-item-name">Truffle Mushroom Crostini</div>
+        <p class="menu-item-desc">Toasted sourdough, truffle cream, wild mushrooms, micro herbs. Elegant bites.</p>
+        <div class="menu-item-footer">
+          <div class="menu-item-price">৳ 320<span>Per plate</span></div>
+          <button class="add-btn" onclick="addToCart('Truffle Mushroom Crostini', 320)">+</button>
+        </div>
+      </div>
+      <div class="menu-card">
+        <span class="menu-card-emoji">🥗</span>
+        <div class="menu-item-name">Mezze Plate</div>
+        <p class="menu-item-desc">Hummus, baba ganoush, labneh, pita, olives. A slow, social spread.</p>
+        <div class="menu-item-footer">
+          <div class="menu-item-price">৳ 480<span>Sharing plate</span></div>
+          <button class="add-btn" onclick="addToCart('Mezze Plate', 480)">+</button>
+        </div>
+      </div>
+      <div class="menu-card">
+        <span class="menu-card-emoji">🧆</span>
+        <div class="menu-item-name">Deshi Falafel Wrap</div>
+        <p class="menu-item-desc">Crispy chickpea falafel with green chili tahini and Bengali mustard slaw.</p>
+        <div class="menu-item-footer">
+          <div class="menu-item-price">৳ 290<span>Per wrap</span></div>
+          <button class="add-btn" onclick="addToCart('Deshi Falafel Wrap', 290)">+</button>
+        </div>
+      </div>
+      <div class="menu-card">
+        <span class="menu-card-emoji">🍳</span>
+        <div class="menu-item-name">Avocado Toast Bengali Style</div>
+        <p class="menu-item-desc">Multigrain toast with smashed avocado, green chili, nigella seeds, and fresh lime.</p>
+        <div class="menu-item-footer">
+          <div class="menu-item-price">৳ 340<span>Per plate</span></div>
+          <button class="add-btn" onclick="addToCart('Avocado Toast Bengali Style', 340)">+</button>
+        </div>
+      </div>
+      <div class="menu-card">
+        <span class="menu-card-emoji">🧀</span>
+        <div class="menu-item-name">Artisan Cheese Board</div>
+        <p class="menu-item-desc">Three cheeses, seasonal fruit, spiced nuts, honeycomb. A quiet indulgence.</p>
+        <div class="menu-item-footer">
+          <div class="menu-item-price">৳ 550<span>Sharing board</span></div>
+          <button class="add-btn" onclick="addToCart('Artisan Cheese Board', 550)">+</button>
+        </div>
+      </div>
+      <div class="menu-card">
+        <span class="menu-card-emoji">🌯</span>
+        <div class="menu-item-name">Chittagong Chicken Kati Roll</div>
+        <p class="menu-item-desc">A local legend — spiced chicken, egg, and fresh herbs in a flaky paratha wrap.</p>
+        <div class="menu-item-footer">
+          <div class="menu-item-price">৳ 260<span>Per roll</span></div>
+          <button class="add-btn" onclick="addToCart('Chittagong Chicken Kati Roll', 260)">+</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORDER -->
+  <section id="order">
+    <div class="order-bg-text">Order</div>
+    <div class="section-label reveal">Online Order</div>
+    <h2 class="section-title reveal">Takeaway &amp; <em>Delivery</em></h2>
+    <p class="section-subtitle reveal">Curate your order and we'll bring আলাপন to your door.</p>
+    <div class="order-layout">
+      <div class="reveal-left">
+        <div class="order-type-toggle">
+          <button class="order-type-btn active" id="btnTakeaway" onclick="setOrderType('takeaway')">Takeaway</button>
+          <button class="order-type-btn" id="btnDelivery" onclick="setOrderType('delivery')">Delivery</button>
+        </div>
+        <div class="delivery-form" id="deliveryFields" style="display:none;">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input type="text" class="form-input" placeholder="Your name" id="delName" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone</label>
+              <input type="text" class="form-input" placeholder="01XXXXXXXXX" id="delPhone" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group full">
+              <label class="form-label">Delivery Address</label>
+              <input type="text" class="form-input" placeholder="House / Road / Area, Chattogram" id="delAddress" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Payment</label>
+              <select class="form-select" id="delPayment">
+                <option>bKash</option>
+                <option>Nagad</option>
+                <option>Cash on Delivery</option>
+                <option>Card on Delivery</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Special Note</label>
+              <input type="text" class="form-input" placeholder="Any special requests?" id="delNote" />
+            </div>
+          </div>
+        </div>
+        <div id="takeawayNote" style="margin-top:16px;">
+          <p style="font-family:'Cormorant Garamond',serif;font-size:0.95rem;font-weight:300;color:rgba(242,232,213,0.5);line-height:1.8;">
+            Place your order and pick it up fresh from our Chattogram location.<br>
+            <strong style="color:rgba(201,169,110,0.6);font-weight:400;">Ready within 15–20 minutes.</strong>
+          </p>
+          <p style="font-family:'Jost',sans-serif;font-weight:200;font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(201,169,110,0.35);margin-top:20px;">
+            Add items from the menu above ↑
+          </p>
+        </div>
+      </div>
+      <div class="cart-panel reveal-right">
+        <div class="cart-title">
+          Your Order
+          <span class="cart-badge" id="cartCount">0 items</span>
+        </div>
+        <div class="cart-items" id="cartItems">
+          <div class="cart-empty" id="cartEmpty">Your cart is empty.<br>Add something beautiful.</div>
+        </div>
+        <div class="cart-total">
+          <span class="cart-total-label">Total</span>
+          <span class="cart-total-amount">৳ <span id="cartTotal">0</span></span>
+        </div>
+        <button class="checkout-btn" id="checkoutBtn" disabled onclick="placeOrder()">
+          Place Order
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVATION -->
+  <section id="reservation">
+    <div class="section-label reveal">Book a Table</div>
+    <h2 class="section-title reveal">Reserve Your <em>Corner</em></h2>
+    <div class="reservation-layout">
+      <div class="reveal-left">
+        <p class="section-subtitle">Choose your space. We'll make sure it's ready — warm, quiet, and just for you.</p>
+        <div class="seating-options">
+          <div class="seating-label">Select your seating type</div>
+          <div class="seating-grid" id="seatingGrid">
+            <div class="seat-card" onclick="selectSeat(this, 'Intimate Booth')">
+              <span class="seat-icon">🕯</span>
+              <div class="seat-name">Intimate Booth</div>
+              <p class="seat-desc">Semi-private, candle-lit. Perfect for couples and deep conversations.</p>
+            </div>
+            <div class="seat-card" onclick="selectSeat(this, 'Window Nook')">
+              <span class="seat-icon">🪟</span>
+              <div class="seat-name">Window Nook</div>
+              <p class="seat-desc">Natural light, city view. For the dreamer and the quiet thinker.</p>
+            </div>
+            <div class="seat-card" onclick="selectSeat(this, 'Garden Corner')">
+              <span class="seat-icon">🌿</span>
+              <div class="seat-name">Garden Corner</div>
+              <p class="seat-desc">Surrounded by green. Open yet private. Ideal for small groups.</p>
+            </div>
+            <div class="seat-card" onclick="selectSeat(this, 'Studio Table')">
+              <span class="seat-icon">📖</span>
+              <div class="seat-name">Studio Table</div>
+              <p class="seat-desc">Large workspace, good lighting. For the creative and the writer.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reservation-form-card reveal-right">
+        <div class="res-form-title">Make a Reservation</div>
+        <p class="res-form-sub">We'll confirm your table within 30 minutes</p>
+        <div class="res-form-grid">
+          <div class="form-group">
+            <label class="form-label" style="color:rgba(201,169,110,0.45);">Full Name</label>
+            <input type="text" class="form-input" placeholder="Your name" id="resName" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" style="color:rgba(201,169,110,0.45);">Phone Number</label>
+            <input type="text" class="form-input" placeholder="01XXXXXXXXX" id="resPhone" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" style="color:rgba(201,169,110,0.45);">Date</label>
+            <input type="date" class="form-input" id="resDate" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" style="color:rgba(201,169,110,0.45);">Time</label>
+            <select class="form-select" id="resTime">
+              <option>10:00 AM</option><option>11:00 AM</option>
+              <option>12:00 PM</option><option>1:00 PM</option>
+              <option>2:00 PM</option><option>3:00 PM</option>
+              <option>4:00 PM</option><option>5:00 PM</option>
+              <option>6:00 PM</option><option>7:00 PM</option>
+              <option>8:00 PM</option><option>9:00 PM</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" style="color:rgba(201,169,110,0.45);">Guests</label>
+            <select class="form-select" id="resGuests">
+              <option>1 guest</option><option>2 guests</option>
+              <option>3 guests</option><option>4 guests</option>
+              <option>5+ guests</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" style="color:rgba(201,169,110,0.45);">Seating</label>
+            <input type="text" class="form-input" placeholder="Select above" id="resSeat" readonly />
+          </div>
+          <div class="form-group" style="grid-column:1/-1;">
+            <label class="form-label" style="color:rgba(201,169,110,0.45);">Special Requests</label>
+            <textarea class="form-textarea form-input" placeholder="Anniversary setup, dietary needs, ambiance preferences..." id="resNote"></textarea>
+          </div>
+        </div>
+        <button class="res-submit-btn" onclick="submitReservation()">Confirm Reservation</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CITY -->
+  <section id="city">
+    <div class="city-bg-text">চট্টগ্রাম</div>
+    <div class="city-inner">
+      <div class="section-label reveal">Chattogram, Bangladesh</div>
+      <h2 class="section-title reveal">A café born from<br>the city's <em>heartbeat</em></h2>
+      <div class="city-divider reveal"></div>
+      <p class="city-quote reveal">
+        Chattogram has always been a city of <strong>stories</strong> — of sea and hills, of traders and dreamers, of long evenings and longer conversations. <strong>আলাপন</strong> is where those stories pause, breathe, and find a chair to sit in.
+      </p>
+      <div class="city-address reveal">
+        <span>আলাপন — Alapon Café</span>
+        <span>GEC Circle · Chattogram, Bangladesh</span>
+        <span style="margin-top:10px;color:rgba(201,169,110,0.3);">Open Daily · 9:00 AM — 11:00 PM</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">আলাপন</div>
+        <div class="footer-brand-en">Alapon · Café & Conversation</div>
+        <p class="footer-tagline">Where every cup is an invitation to slow down, feel something, and belong.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Navigate</div>
+        <ul class="footer-links">
+          <li><a href="#philosophy">Our Story</a></li>
+          <li><a href="#ambiance">The Space</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#order">Online Order</a></li>
+          <li><a href="#reservation">Reservations</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Opening Hours</div>
+        <div class="footer-hours">
+          <strong>Saturday – Thursday</strong><br>
+          9:00 AM — 11:00 PM<br><br>
+          <strong>Friday</strong><br>
+          2:00 PM — 11:00 PM<br><br>
+          <span style="color:rgba(201,169,110,0.3);font-size:0.72rem;">Kitchen closes at 10:30 PM</span>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Find Us</div>
+        <div class="footer-hours">
+          GEC Circle<br>
+          Chattogram, Bangladesh<br><br>
+          <strong>Phone</strong><br>
+          +880 18XX XXX XXX<br><br>
+          <strong>Email</strong><br>
+          hello@alapon.cafe
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 আলাপন Alapon Café · All rights reserved · Chattogram</p>
+      <div class="footer-socials">
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+        <a href="#">TikTok</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal-card">
+      <span class="modal-icon" id="modalIcon">✓</span>
+      <div class="modal-title" id="modalTitle">Order Placed!</div>
+      <p class="modal-subtitle" id="modalSubtitle">Your order has been received. We'll get it ready soon.</p>
+      <button class="modal-close-btn" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">
+    <span>☕</span>
+    <span class="toast-text" id="toastText">Item added to cart</span>
+  </div>
+
+  <script>
+    // ── CURSOR ──────────────────────────────────────────
+    const cursor = document.getElementById('cursor');
+    const ring   = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cursor.style.left = mx - 4 + 'px';
+      cursor.style.top  = my - 4 + 'px';
+    });
+    function animateRing() {
+      rx += (mx - rx - 18) * 0.12;
+      ry += (my - ry - 18) * 0.12;
+      ring.style.left = rx + 'px';
+      ring.style.top  = ry + 'px';
+      requestAnimationFrame(animateRing);
+    }
+    animateRing();
+    document.querySelectorAll('a,button,.menu-card,.pillar,.seat-card,.amb-card').forEach(el => {
+      el.addEventListener('mouseenter', () => ring.classList.add('hover'));
+      el.addEventListener('mouseleave', () => ring.classList.remove('hover'));
+    });
+
+    // ── NAV SCROLL ──────────────────────────────────────
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // ── SCROLL REVEAL ───────────────────────────────────
+    document.body.classList.add('js-ready');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el => {
+      observer.observe(el);
+      // Mark elements already in viewport as visible immediately
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight) el.classList.add('visible');
+    });
+
+    // ── MENU TABS ───────────────────────────────────────
+    function switchTab(id, btn) {
+      document.querySelectorAll('.menu-section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    // ── CART ────────────────────────────────────────────
+    let cart = [];
+
+    function addToCart(name, price) {
+      const existing = cart.find(i => i.name === name);
+      if (existing) {
+        existing.qty++;
+      } else {
+        cart.push({ name, price, qty: 1 });
+      }
+      renderCart();
+      showToast('Added: ' + name);
+    }
+
+    function removeFromCart(idx) {
+      cart.splice(idx, 1);
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cartItems');
+      const empty     = document.getElementById('cartEmpty');
+      const countEl   = document.getElementById('cartCount');
+      const totalEl   = document.getElementById('cartTotal');
+      const checkBtn  = document.getElementById('checkoutBtn');
+
+      if (cart.length === 0) {
+        empty.style.display = '';
+        container.innerHTML = '';
+        container.appendChild(empty);
+        countEl.textContent = '0 items';
+        totalEl.textContent = '0';
+        checkBtn.disabled   = true;
+        return;
+      }
+      empty.style.display = 'none';
+      container.innerHTML = '';
+      let total = 0;
+      cart.forEach((item, i) => {
+        total += item.price * item.qty;
+        const div = document.createElement('div');
+        div.className = 'cart-item';
+        div.innerHTML = `
+          <div class="cart-item-info">${item.name} × ${item.qty}</div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span class="cart-item-price">৳ ${item.price * item.qty}</span>
+            <button class="cart-remove" onclick="removeFromCart(${i})">✕</button>
+          </div>`;
+        container.appendChild(div);
+      });
+      const totalItems = cart.reduce((s, i) => s + i.qty, 0);
+      countEl.textContent = totalItems + (totalItems === 1 ? ' item' : ' items');
+      totalEl.textContent = total.toLocaleString('en-BD');
+      checkBtn.disabled   = false;
+    }
+
+    // ── ORDER TYPE ──────────────────────────────────────
+    function setOrderType(type) {
+      document.getElementById('btnTakeaway').classList.toggle('active', type === 'takeaway');
+      document.getElementById('btnDelivery').classList.toggle('active', type === 'delivery');
+      document.getElementById('deliveryFields').style.display  = type === 'delivery' ? '' : 'none';
+      document.getElementById('takeawayNote').style.display    = type === 'takeaway' ? '' : 'none';
+    }
+
+    // ── PLACE ORDER ─────────────────────────────────────
+    function placeOrder() {
+      if (cart.length === 0) return;
+      showModal('☕', 'Order Received!', 'Thank you! Your order is being prepared with care. You'll receive a confirmation shortly.');
+      cart = [];
+      renderCart();
+    }
+
+    // ── SEATING ─────────────────────────────────────────
+    function selectSeat(el, name) {
+      document.querySelectorAll('.seat-card').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+      document.getElementById('resSeat').value = name;
+    }
+
+    // ── RESERVATION ─────────────────────────────────────
+    function submitReservation() {
+      const name = document.getElementById('resName').value.trim();
+      const phone = document.getElementById('resPhone').value.trim();
+      const date = document.getElementById('resDate').value;
+      const seat = document.getElementById('resSeat').value;
+      if (!name || !phone || !date) {
+        showToast('Please fill in all required fields');
+        return;
+      }
+      showModal('🕯', 'Reservation Confirmed!', `We're delighted to welcome you, ${name}. Your ${seat || 'table'} on ${new Date(date).toLocaleDateString('en-BD', {dateStyle:'long'})} is reserved. See you soon.`);
+      document.getElementById('resName').value = '';
+      document.getElementById('resPhone').value = '';
+      document.getElementById('resDate').value = '';
+      document.getElementById('resNote').value = '';
+      document.getElementById('resSeat').value = '';
+      document.querySelectorAll('.seat-card').forEach(c => c.classList.remove('selected'));
+    }
+
+    // ── MODAL ───────────────────────────────────────────
+    function showModal(icon, title, subtitle) {
+      document.getElementById('modalIcon').textContent     = icon;
+      document.getElementById('modalTitle').textContent    = title;
+      document.getElementById('modalSubtitle').textContent = subtitle;
+      document.getElementById('modal').classList.add('show');
+    }
+    function closeModal() {
+      document.getElementById('modal').classList.remove('show');
+    }
+
+    // ── TOAST ────────────────────────────────────────────
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    // ── SET MIN DATE ─────────────────────────────────────
+    document.getElementById('resDate').min = new Date().toISOString().split('T')[0];
+  </script>
+</body>
+</html>
